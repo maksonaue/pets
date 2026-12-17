@@ -1,0 +1,696 @@
+/* === Общие стили === */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* === Хедер === */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Лого + меню слева, иконка справа */
+    background-color: #1E90FF;
+    padding: 10px 20px;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    flex-wrap: nowrap; /* запрет на перенос */
+}
+
+.logo img {
+    height: 70px;
+    cursor: pointer;
+}
+
+.admin-nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.admin-nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 25px;
+    padding: 8px 0;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    color: #fff;
+    border-bottom-color: #ffd600;
+}
+
+/* === Таблицы === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 16px;
+}
+
+th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    vertical-align: middle;
+    color: #333;
+}
+
+thead {
+    background-color: #1E90FF;
+    color: #fff;
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background-color: #f0f8ff;
+    cursor: default;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* === Контейнер === */
+.container {
+    max-width: 1700px;
+    margin: 25px auto;
+    padding: 0 20px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* === Карта и форма === */
+.map-and-form-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#map {
+    width: 800px;
+    height: 450px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+/* === Формы === */
+form {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 1700px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto 40px;
+}
+
+form label {
+    font-weight: 500;
+    color: #333;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="date"],
+form textarea,
+form select {
+    padding: 10px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    border-color: #0052cc;
+    outline: none;
+}
+
+form input[readonly] {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+}
+
+/* === Унифицированные кнопки === */
+.btn,
+form button,
+.submit-btn,
+.book-btn,
+.pet-actions input[type="submit"],
+.pet-actions input[type="button"],
+.edit-btn,
+.delete-btn,
+.edit-button,
+.delete-button {
+    background-color: #1E90FF;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.2s ease;
+    text-align: center;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.btn:hover,
+form button:hover,
+.submit-btn:hover,
+.book-btn:hover,
+.pet-actions input[type="submit"]:hover,
+.pet-actions input[type="button"]:hover,
+.edit-btn:hover,
+.edit-button:hover {
+    background-color: #0052cc;
+    box-shadow: 0 4px 10px rgba(0, 82, 204, 0.3);
+}
+
+/* Отдельные цвета для кнопок удаления */
+.delete-btn,
+.delete-button {
+    background-color: #e74c3c;
+}
+
+.delete-btn:hover,
+.delete-button:hover {
+    background-color: #c0392b;
+    box-shadow: 0 2px 6px rgba(231, 76, 60, 0.5);
+}
+
+/* === Меню пользователя === */
+.user-menu-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffd600;
+    transition: box-shadow 0.3s ease;
+}
+
+.user-menu-wrapper:hover .user-icon {
+    box-shadow: 0 0 10px #ffd600;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background-color: #fff;
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    min-width: 200px;
+    overflow: hidden;
+    z-index: 10;
+    flex-direction: column;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 12px 20px;
+    font-weight: 500;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s ease;
+}
+
+.user-dropdown a:last-child {
+    border-bottom: none;
+}
+
+.user-dropdown a:hover {
+    background-color: #f0f0f0;
+}
+
+.user-menu-wrapper:hover .user-dropdown {
+    display: flex;
+}
+
+/* === Модальное окно === */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 2% auto;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: fadeIn 0.3s ease-in-out;
+    box-sizing: border-box;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.close {
+    color: #aaa;
+    font-size: 24px;
+    font-weight: bold;
+    align-self: flex-end;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover,
+.close:focus {
+    color: #333;
+}
+
+/* === Профиль пользователя === */
+.profile-info {
+    background-color: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 17px;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-info p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.profile-info strong {
+    color: #1E90FF;
+    margin-right: 8px;
+}
+
+/* === Рейтинг === */
+.rating {
+    display: inline-block;
+}
+
+.rating span {
+    color: #ffbf00; /* золотой цвет */
+    font-size: 22px;
+}
+
+/* === Мобильная адаптивность === */
+@media (max-width: 900px) {
+    .map-and-form-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    #map {
+        width: 100%;
+        height: 300px;
+    }
+    table {
+        font-size: 14px;
+    }
+    header {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    .admin-nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    header {
+        padding: 10px 15px;
+    }
+    .admin-nav a {
+        font-size: 20px;
+        padding: 6px 5px;
+    }
+    form {
+        padding: 20px 15px;
+    }
+}
+
+.pets-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Карточка: половина строки */
+.pet-card {
+    width: calc(50% - 15px); /* минус половина gap */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+
+.pet-info {
+    flex: 2;
+}
+
+.pet-photo {
+    flex-shrink: 0;
+}
+
+.pet-photo img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.pet-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.flash-messages {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+/* Контейнер для всплывающих уведомлений */
+.flash-messages {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Общий стиль уведомления */
+.flash-message {
+    padding: 14px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    min-width: 250px;
+    max-width: 350px;
+    opacity: 1;
+    animation: slideIn 0.4s ease, fadeOut 0.5s ease 4s forwards;
+}
+
+/* Цвета по категориям */
+.flash-message.error {
+    background-color: #e74c3c;
+}
+.flash-message.success {
+    background-color: #2ecc71;
+}
+.flash-message.warning {
+    background-color: #f39c12;
+}
+.flash-message.info {
+    background-color: #3498db;
+}
+
+/* Анимация появления */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0%);
+        opacity: 1;
+    }
+}
+
+/* Анимация исчезновения */
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+@keyframes smoothHighlight {
+        0%   { background-color: #87CEFA; }
+        100% { background-color: transparent; }
+    }
+
+.highlight {
+    animation: smoothHighlight 2s ease-out;
+}
+.filter-container {
+    margin: 20px auto;
+    width: 90%;
+    background: #f8f8f8;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.results-container {
+    display: flex;
+    gap: 20px;
+    margin: 20px;
+}
+
+.applications-container {
+    flex: 2;
+    overflow-x: auto;
+}
+
+.map-container {
+    flex: 1;
+    min-width: 400px;
+}
+
+#map {
+    width: 100%;
+    height: 600px;
+    border-radius: 10px;
+}
+
+.highlight {
+    animation: highlightRow 1s ease-in-out;
+}
+
+@keyframes highlightRow {
+    0% { background-color: #fffbcc; }
+    100% { background-color: transparent; }
+}
+.main-layout {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+
+/* По центру — таблица */
+.applications-section {
+    flex: 2;
+    overflow-x: auto;
+}
+
+/* Справа — карта */
+.map-section {
+    width: 400px;
+    height: 600px;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+}
+.map-and-form-container {
+    width: 2000px;
+    gap: 20px;
+    align-items: flex-start;
+}
+.top-filter {
+    width: 100%;
+    padding: 20px;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.filter-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: nowrap;
+    flex: 1;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 100px;
+    flex-grow: 1;
+}
+
+.filter-item label {
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.filter-item input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.filter-submit {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.filter-submit button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #3f87f5;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.filter-submit button:hover {
+    background-color: #296cd3;
+}
+.sitter-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.earnings-card, .animal-types-card {
+    background-color: #f9f9f9;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.earnings-card h3, .animal-types-card h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #333;
+}
+
+.earnings {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2e8b57;
+}
+
+.animal-type-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.animal-type-item {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 10px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.animal-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 10px;
+}
+
+.animal-type {
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.animal-count {
+    color: #666;
+}
+.animal-chart-card {
+    background-color: #f9f9f9;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    max-width: 500px;
+}
+
+
+
+
+
+

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Отзывы ситтера {{ user.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      .reviews-container {
+        max-width: 700px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      li {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      strong {
+        color: #222;
+      }
+
+      .review-rating {
+        font-weight: bold;
+        color: #4CAF50;
+        font-size: 1.1rem;
+      }
+
+      .review-comment {
+        margin-top: 8px;
+        font-style: italic;
+        color: #555;
+      }
+
+      .review-date,
+      .review-period {
+        font-size: 0.9rem;
+        color: #888;
+        margin-top: 5px;
+      }
+
+      .no-reviews {
+        text-align: center;
+        color: #666;
+        font-style: italic;
+      }
+
+      a.back-link {
+        display: block;
+        max-width: 700px;
+        margin: 30px auto 0;
+        text-align: center;
+        text-decoration: none;
+        color: #45a049;
+        font-weight: 600;
+        border: 1px solid #45a049;
+        padding: 10px 20px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+      }
+
+      a.back-link:hover {
+        background-color: #45a049;
+        color: white;
+      }
+    </style>
+</head>
+<body>
+    <h1>Отзывы ситтера {{ user.name }}</h1>
+    <div class="reviews-container">
+      {% if reviews %}
+          <ul>
+              {% for review, booking, application in reviews %}
+                  <li>
+                      <div class="review-rating">
+                        Оценка:
+                        {% for i in range(1, 6) %}
+                          {% if i <= review.rating %}
+                            <span style="color: #FFD700;">&#9733;</span>
+                          {% else %}
+                            <span style="color: #ccc;">&#9733;</span>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                      <div class="review-comment">«{{ review.comment }}»</div>
+                      <div class="review-author">Отзыв от: {{ booking.user.name }}</div>
+                      <div class="review-date">Дата: {{ review.created_at.strftime('%d-%m-%Y %H:%M') }}</div>
+                      <div class="review-period">
+                        Бронь от: {{ application.start_date.strftime('%d-%m-%Y') }} до {{ application.end_date.strftime('%d-%m-%Y') }}
+                      </div>
+                  </li>
+              {% endfor %}
+          </ul>
+      {% else %}
+          <p class="no-reviews">Отзывов пока нет.</p>
+      {% endif %}
+    </div>
+
+    <a href="{{ url_for('main.owner') }}" class="back-link">Вернуться к поиску ситтеров</a>
+</body>
+</html>
+

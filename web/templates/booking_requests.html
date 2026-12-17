@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запросы на бронь</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1560807707-8cc77767d783');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 0.5rem;
+            z-index: 50;
+        }
+        .user-menu-wrapper:hover .user-dropdown {
+            display: block;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50 fade-in">
+        <nav class="container mx-auto px-6 flex items-center py-4">
+            <img src="{{ url_for('static', filename='uploads/logo.png') }}" alt="Логотип" class="h-20">
+            <ul class="flex space-x-6 text-lg mx-auto">
+                <li><a href="{{ url_for('main.sitter') }}" class="hover:text-blue-600 transition-colors duration-200 {% if request.endpoint == 'main.sitter' %}text-blue-600 font-semibold{% endif %}">Создание заявки</a></li>
+                <li><a href="{{ url_for('main.applications') }}" class="hover:text-blue-600 transition-colors duration-200 {% if request.endpoint == 'main.applications' %}text-blue-600 font-semibold{% endif %}">Мои заявки</a></li>
+                <li><a href="{{ url_for('main.sitter_bookings') }}" class="hover:text-blue-600 transition-colors duration-200 {% if request.endpoint == 'main.sitter_bookings' %}text-blue-600 font-semibold{% endif %}">Мои брони</a></li>
+                <li><a href="{{ url_for('main.booking_requests') }}" class="hover:text-blue-600 transition-colors duration-200 {% if request.endpoint == 'main.booking_requests' %}text-blue-600 font-semibold{% endif %}">Запросы брони</a></li>
+            </ul>
+            <div class="user-menu-wrapper relative">
+                <img src="{{ url_for('static', filename='uploads/user_icon.png') }}" alt="Пользователь" class="h-10 w-10 rounded-full cursor-pointer">
+                <div class="user-dropdown">
+                    <a href="{{ url_for('main.profile') }}" class="block px-4 py-2 text-gray-700 hover:bg-blue-100">Мои данные</a>
+                    <a href="{{ url_for('main.logout') }}" class="block px-4 py-2 text-gray-700 hover:bg-blue-100">Выйти</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-bg h-[500px] flex items-center fade-in">
+        <div class="container mx-auto px-6 text-white text-center">
+            <h1 class="text-5xl font-bold mb-6">Запросы на бронь</h1>
+            <p class="text-xl mb-8">Просматривайте и управляйте запросами на бронирование</p>
+        </div>
+    </section>
+
+    <!-- Booking Requests Section -->
+    <section id="booking-requests" class="py-20 bg-white fade-in">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">Запросы на бронь</h2>
+            {% if bookings %}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {% for booking in bookings %}
+                        {% set owner = users_dict.get(booking.user_id) %}
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-semibold text-gray-800">{{ owner.name if owner else booking.user_id }}</h3>
+                                <p class="text-gray-600 mt-2"><i class="fas fa-phone mr-2"></i>{{ owner.phone if owner else 'Неизвестно' }}</p>
+                                <p class="text-gray-600 mt-2"><i class="fas fa-calendar-alt mr-2"></i>{{ booking.application.start_date.strftime('%d-%m-%Y') }} - {{ booking.application.end_date.strftime('%d-%m-%Y') }}</p>
+                                <p class="text-blue-600 font-bold mt-4 text-xl"><i class="fas fa-ruble-sign mr-2"></i>{{ booking.application.price }} ₽</p>
+                                <div class="flex gap-4 mt-6">
+                                    <form action="{{ url_for('main.confirm_booking', booking_id=booking.booking_id) }}" method="POST">
+                                        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-all duration-300 transform hover:scale-105">Принять</button>
+                                    </form>
+                                    <form action="{{ url_for('main.decline_booking', booking_id=booking.booking_id) }}" method="POST">
+                                        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-105">Отклонить</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-center text-lg text-gray-600">Нет новых запросов на бронь.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>© 2025 Сервис поиска ситтеров. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Анимация при скролле
+        const sections = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

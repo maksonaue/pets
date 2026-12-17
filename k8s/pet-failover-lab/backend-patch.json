@@ -1,0 +1,29 @@
+{
+  "spec": {
+    "replicas": 1,
+    "strategy": {"type": "Recreate", "rollingUpdate": null},
+    "template": {
+      "spec": {
+        "affinity": {
+          "podAntiAffinity": null,
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [{"matchExpressions": [
+                {"key": "kubernetes.io/hostname", "operator": "In", "values": ["worker1", "worker2"]},
+                {"key": "pet-demo/backend-slot", "operator": "In", "values": ["enabled"]}
+              ]}]
+            },
+            "preferredDuringSchedulingIgnoredDuringExecution": [{
+              "weight": 100,
+              "preference": {"matchExpressions": [{"key": "kubernetes.io/hostname", "operator": "In", "values": ["worker2"]}]}
+            }]
+          }
+        },
+        "tolerations": [
+          {"key": "node.kubernetes.io/not-ready", "operator": "Exists", "effect": "NoExecute", "tolerationSeconds": 30},
+          {"key": "node.kubernetes.io/unreachable", "operator": "Exists", "effect": "NoExecute", "tolerationSeconds": 30}
+        ]
+      }
+    }
+  }
+}

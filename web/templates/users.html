@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователи — Админ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px 20px 70px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            margin-top: 0;
+        }
+
+        .modal-content label {
+           display: block;
+           margin-top: 10px;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 6px 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .modal-content .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .modal-content .close:hover {
+            color: #000;
+        }
+
+        .modal-content .modal-footer {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            padding: 10px 20px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #ccc;
+            text-align: right;
+        }
+
+        .modal-content .modal-footer button {
+            padding: 6px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+       }
+
+       .modal-content .modal-footer button:hover {
+           background-color: #45a049;
+       }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo">Панель администратора</div>
+        </div>
+        <nav class="admin-nav">
+            <a href="{{ url_for('main.admin_users') }}" class="{% if request.endpoint == 'main.admin_users' %}active{% endif %}">Пользователи</a>
+            <a href="{{ url_for('main.admin_applications') }}" class="{% if request.endpoint == 'main.admin_applications' %}active{% endif %}">Заявки</a>
+            <a href="{{ url_for('main.admin_bookings') }}" class="{% if request.endpoint == 'main.admin_bookings' %}active{% endif %}">Брони</a>
+            <a href="{{ url_for('main.admin_pets') }}" class="{% if request.endpoint == 'main.admin_pets' %}active{% endif %}">Питомцы</a>
+	    <a href="{{ url_for('main.admin_reviews') }}" class="{% if request.endpoint == 'main.admin_reviews' %}active{% endif %}">Отзывы</a>
+        </nav>
+        <div class="user-menu-wrapper">
+            <img src="{{ url_for('static', filename='uploads/user_icon.png') }}" alt="Пользователь" class="user-icon" id="userIcon" />
+            <div class="user-dropdown" id="userDropdown">
+                <a href="{{ url_for('main.logout') }}">Выйти</a>
+            </div>
+        </div>
+     </header>
+
+
+    <div class="container">
+        <h2>Пользователи</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Имя</th><th>Email</th><th>Телефон</th><th>Роль</th><th>Адрес</th><th>Рейтинг</th><th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.user_id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.phone }}</td>
+                    <td>{{ user.role }}</td>
+                    <td>{{ user.address }}</td>
+                    <td>{{ user.rating }}</td>
+                    <td>
+                        <button onclick="openEditModal({{ user.user_id }}, '{{ user.name }}', '{{ user.email }}', '{{ user.phone }}', '{{ user.role }}', '{{ user.address }}', {{ user.rating }})">✏️</button>
+                        <form method="POST" action="{{ url_for('main.admin_delete_user') }}" onsubmit="return confirm('Удалить пользователя?')" style="display:inline;">
+                            <input type="hidden" name="user_id" value="{{ user.user_id }}">
+                            <button type="submit">🗑️</button>
+                        </form>
+                    </td>
+		    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Модальное окно редактирования -->
+    <div id="editUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Редактировать пользователя</h3>
+            <form method="POST" action="{{ url_for('main.admin_edit_user') }}">
+                <input type="hidden" name="user_id" id="editUserId">
+                <label>Имя:</label>
+                <input type="text" name="name" id="editUserName" required>
+                <label>Email:</label>
+                <input type="email" name="email" id="editUserEmail" required>
+                <label>Телефон:</label>
+                <input type="text" name="phone" id="editUserPhone">
+                <label>Роль:</label>
+                <select name="role" id="editUserRole">
+                    <option value="owner">Владелец</option>
+                    <option value="sitter">Ситтер</option>
+                    <option value="admin">Админ</option>
+                </select>
+                <label>Адрес:</label>
+                <input type="text" name="address" id="editUserAddress">
+                <label>Рейтинг:</label>
+                <input type="number" name="rating" step="0.1" min="0" max="5" id="editUserRating">
+
+                <div class="modal-footer">
+                    <button type="submit">Сохранить</button>
+               </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const userIcon = document.getElementById('userIcon');
+        const userDropdown = document.getElementById('userDropdown');
+
+        userIcon.addEventListener('click', () => {
+            if (userDropdown.style.display === 'block') {
+                userDropdown.style.display = 'none';
+            } else {
+                userDropdown.style.display = 'block';
+            }
+        });
+
+        // Закрыть меню, если клик вне его
+        document.addEventListener('click', (e) => {
+            if (!userIcon.contains(e.target) && !userDropdown.contains(e.target)) {
+                userDropdown.style.display = 'none';
+            }
+        });
+        function openEditModal(id, name, email, phone, role, address, rating) {
+            document.getElementById('editUserId').value = id;
+            document.getElementById('editUserName').value = name;
+            document.getElementById('editUserEmail').value = email;
+            document.getElementById('editUserPhone').value = phone;
+            document.getElementById('editUserRole').value = role;
+            document.getElementById('editUserAddress').value = address;
+            document.getElementById('editUserRating').value = rating;
+            document.getElementById('editUserModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('editUserModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('editUserModal');
+            if (event.target == modal) modal.style.display = "none";
+        }
+    </script>
+</body>
+</html>
+

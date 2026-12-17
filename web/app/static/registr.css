@@ -1,0 +1,133 @@
+/* Общие стили для body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+/* Контейнер формы */
+.form-container {
+    background-color: white;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Заголовок */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+/* Группа ввода */
+.input-group {
+    margin-bottom: 15px;
+}
+
+/* Стиль для меток */
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Стиль для полей ввода */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+/* Стиль для кнопки */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+/* Эффект при наведении на кнопку */
+button:hover {
+    background-color: #45a049;
+}
+
+/* Стиль для параграфов */
+p {
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* Стиль для ссылок */
+a {
+    color: #4CAF50;
+    text-decoration: none;
+}
+
+/* Эффект при наведении на ссылку */
+a:hover {
+    text-decoration: underline;
+}
+
+/* Контейнер для кнопок выбора роли */
+.role-selection {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.role-selection button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* Эффект при наведении на кнопки */
+.role-selection button:hover {
+    background-color: #0056b3;
+}
+
+/* Стиль для сообщений об ошибке/успехе */
+.flash-messages {
+    list-style-type: none;
+    padding: 0;
+}
+
+.flash-message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+.flash-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.flash-message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заявки</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=2e0b97cf-e70d-434d-8848-6d88e22e5d4c"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1560807707-8cc77767d783');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 0.5rem;
+            z-index: 50;
+        }
+        .user-menu-wrapper:hover .user-dropdown {
+            display: block;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #000;
+        }
+        #mapModal {
+            height: 400px;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        input.error {
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50 fade-in">
+        <nav class="container mx-auto px-6 flex items-center py-4">
+            <img src="{{ url_for('static', filename='uploads/logo.png') }}" alt="Логотип" class="h-20">
+            <ul class="flex space-x-6 text-lg mx-auto">
+                <li><a href="{{ url_for('main.sitter') }}" class="hover:text-blue-600 transition-colors duration-200 {% if request.endpoint == 'main.sitter' %}text-blue-600 font-semibold{% endif %}">Создание заявки</a></li>
+                <li><a href="{{ url_for('main.applications') }}" class="hover:text-blue-600 transition-colors duration-200 {% if request.endpoint == 'main.applications' %}text-blue-600 font-semibold{% endif %}">Мои заявки</a></li>
+                <li><a href="{{ url_for('main.sitter_bookings') }}" class="hover:text-blue-600 transition-colors duration-200 {% if request.endpoint == 'main.sitter_bookings' %}text-blue-600 font-semibold{% endif %}">Мои брони</a></li>
+                <li><a href="{{ url_for('main.booking_requests') }}" class="hover:text-blue-600 transition-colors duration-200 {% if request.endpoint == 'main.booking_requests' %}text-blue-600 font-semibold{% endif %}">Запросы брони</a></li>
+            </ul>
+            <div class="user-menu-wrapper relative">
+                <img src="{{ url_for('static', filename='uploads/user_icon.png') }}" alt="Пользователь" class="h-10 w-10 rounded-full cursor-pointer">
+                <div class="user-dropdown">
+                    <a href="{{ url_for('main.profile') }}" class="block px-4 py-2 text-gray-700 hover:bg-blue-100">Мои данные</a>
+                    <a href="{{ url_for('main.logout') }}" class="block px-4 py-2 text-gray-700 hover:bg-blue-100">Выйти</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-bg h-[500px] flex items-center fade-in">
+        <div class="container mx-auto px-6 text-white text-center">
+            <h1 class="text-5xl font-bold mb-6">Ваши заявки</h1>
+            <p class="text-xl mb-8">Просматривайте и редактируйте ваши заявки на роль ситтера</p>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="applications" class="py-20 bg-white fade-in">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">Мои заявки</h2>
+            {% if applications %}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {% for application in applications %}
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-semibold text-gray-800">{{ application.name }}</h3>
+                                <p class="text-gray-600 mt-2"><i class="fas fa-phone mr-2"></i>{{ application.phone }}</p>
+                                <p class="text-gray-600 mt-2"><i class="fas fa-calendar-alt mr-2"></i>{{ application.start_date.strftime('%d-%m-%Y') }} - {{ application.end_date.strftime('%d-%m-%Y') }}</p>
+                                <p class="text-gray-600 mt-2"><i class="fas fa-info-circle mr-2"></i>{{ application.description }}</p>
+                                <p class="text-blue-600 font-bold mt-4 text-xl"><i class="fas fa-ruble-sign mr-2"></i>{{ application.price }} ₽</p>
+                                <p class="text-gray-600 mt-2"><i class="fas fa-map-marker-alt mr-2"></i>{{ application.address }}</p>
+                                <div class="flex gap-4 mt-6">
+                                    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105" onclick="openEditModal({{ application.applications_id }}, '{{ application.name }}', '{{ application.phone }}', '{{ application.formatted_start_date }}', '{{ application.formatted_end_date }}', '{{ application.description }}', '{{ application.price }}', '{{ application.address }}')">Редактировать</button>
+                                    <form action="{{ url_for('main.delete_application', app_id=application.applications_id) }}" method="POST">
+                                        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-105" onclick="return confirm('Вы уверены, что хотите удалить заявку?');">Удалить</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-center text-lg text-gray-600">У вас нет заявок.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">×</span>
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Редактировать заявку</h2>
+            <form method="POST" action="{{ url_for('main.edit_application') }}" onsubmit="return validateForm()">
+                <input type="hidden" id="application_id" name="application_id">
+                <div class="mb-4">
+                    <label for="name" class="block text-gray-700 font-medium mb-1">Имя:</label>
+                    <input type="text" id="name" name="name" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 transition-all duration-200" required>
+                    <div class="error-message" id="name-error"></div>
+                </div>
+                <div class="mb-4">
+                    <label for="phone" class="block text-gray-700 font-medium mb-1">Телефон:</label>
+                    <input type="text" id="phone" name="phone" placeholder="+79XXXXXXXXX" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 transition-all duration-200" required>
+                    <div class="error-message" id="phone-error"></div>
+                </div>
+                <div class="mb-4">
+                    <label for="start_date" class="block text-gray-700 font-medium mb-1">Дата начала:</label>
+                    <input type="date" id="start_date" name="start_date" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 transition-all duration-200" required>
+                    <div class="error-message" id="start_date-error"></div>
+                </div>
+                <div class="mb-4">
+                    <label for="end_date" class="block text-gray-700 font-medium mb-1">Дата окончания:</label>
+                    <input type="date" id="end_date" name="end_date" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 transition-all duration-200" required>
+                    <div class="error-message" id="end_date-error"></div>
+                </div>
+                <div class="mb-4">
+                    <label for="description" class="block text-gray-700 font-medium mb-1">Описание:</label>
+                    <input type="text" id="description" name="description" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 transition-all duration-200" required>
+                </div>
+                <div class="mb-4">
+                    <label for="price" class="block text-gray-700 font-medium mb-1">Цена:</label>
+                    <input type="text" id="price" name="price" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 transition-all duration-200" required>
+                    <div class="error-message" id="price-error"></div>
+                </div>
+                <div class="mb-4">
+                    <label for="address" class="block text-gray-700 font-medium mb-1">Адрес:</label>
+                    <input type="text" id="address" name="address" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 transition-all duration-200">
+                    <div class="error-message" id="address-error"></div>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105">Сохранить изменения</button>
+            </form>
+            <div id="mapModal" class="mt-4"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>© 2025 Сервис поиска ситтеров. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Анимация при скролле
+        const sections = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Открыть модалку редактирования
+        function openEditModal(id, name, phone, startDate, endDate, description, price, address) {
+            document.getElementById('application_id').value = id;
+            document.getElementById('name').value = name;
+            document.getElementById('phone').value = phone;
+            document.getElementById('start_date').value = startDate;
+            document.getElementById('end_date').value = endDate;
+            document.getElementById('description').value = description;
+            document.getElementById('price').value = price;
+            document.getElementById('address').value = address;
+
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        // Закрыть модалку
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        // Закрытие модалки при клике вне области
+        window.onclick = function(event) {
+            const modal = document.getElementById('editModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Инициализация Яндекс.Карты
+        ymaps.ready(function () {
+            const map = new ymaps.Map("mapModal", {
+                center: [59.9343, 30.3351],
+                zoom: 12
+            });
+
+            map.events.add('click', function (e) {
+                const coords = e.get('coords');
+                ymaps.geocode(coords).then(function (res) {
+                    const address = res.geoObjects.get(0).properties.get('text');
+                    document.getElementById('address').value = address;
+                });
+            });
+        });
+
+        // Валидация формы
+        function validateForm() {
+            let hasError = false;
+
+            // Очистка старых ошибок
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+                el.textContent = '';
+            });
+            document.querySelectorAll('input').forEach(el => el.classList.remove('error'));
+
+            // Проверка дат
+            const startDate = document.getElementById('start_date').value;
+            const endDate = document.getElementById('end_date').value;
+            const dateError = document.getElementById('start_date-error');
+
+            if (new Date(startDate) >= new Date(endDate)) {
+                dateError.textContent = 'Дата начала не может быть позже даты окончания!';
+                dateError.style.display = 'block';
+                document.getElementById('start_date').classList.add('error');
+                document.getElementById('end_date').classList.add('error');
+                hasError = true;
+            }
+
+            // Проверка телефона
+            const phoneInput = document.getElementById('phone').value;
+            const phoneError = document.getElementById('phone-error');
+            const phoneRegex = /^\+79\d{9}$/;
+
+            if (!phoneRegex.test(phoneInput)) {
+                phoneError.textContent = 'Введите корректный номер телефона в формате +79XXXXXXXXX.';
+                phoneError.style.display = 'block';
+                document.getElementById('phone').classList.add('error');
+                hasError = true;
+            }
+
+            // Проверка цены
+            const priceInput = document.getElementById('price').value;
+            const priceError = document.getElementById('price-error');
+            if (isNaN(priceInput) || priceInput <= 0) {
+                priceError.textContent = 'Цена должна быть положительным числом.';
+                priceError.style.display = 'block';
+                document.getElementById('price').classList.add('error');
+                hasError = true;
+            }
+
+            return !hasError;
+        }
+    </script>
+</body>
+</html>

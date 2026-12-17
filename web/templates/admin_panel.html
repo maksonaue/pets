@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Админ-панель</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}" />
+  <script>
+    function goToSection(section) {
+      window.location.href = `/admin/${section}`;
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="logo">Панель администратора</div>
+    <nav>
+      <a href="/">На сайт</a>
+      <a href="/logout">Выйти</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Админ-панель</h2>
+    <div class="admin-buttons">
+      <button onclick="goToSection('users')">Пользователи</button>
+      <button onclick="goToSection('admin_pets')">Питомцы</button>
+      <button onclick="goToSection('applications')">Заявки</button>
+      <button onclick="goToSection('bookings')">Брони</button>
+    </div>
+  </div>
+</body>
+</html>
+

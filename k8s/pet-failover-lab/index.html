@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Приют — вход</title><link rel="stylesheet" href="/frontend.css"><script defer src="/frontend.js"></script></head>
+<body><main class="card">
+  <div class="brand">ПРИЮТ ДЛЯ ЖИВОТНЫХ</div><h1>Вход</h1>
+  <div id="status" class="status pending" role="status" aria-live="polite">Проверяем доступность бэкенда…</div>
+  <p id="status-detail" class="detail">Страница входа работает независимо от сервера приложения.</p>
+  <form id="login-form" action="/backend-login" method="post">
+    <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>
+    <label for="password">Пароль</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+    <div id="form-message" role="alert" aria-live="polite"></div>
+    <button id="submit" type="submit">Войти</button>
+  </form>
+  <p class="register">Ещё нет аккаунта? <a href="/choose_role">Зарегистрироваться</a></p>
+  <footer>Форма входа доступна на фронтенде.<br>Для входа и регистрации требуется работающий бэкенд.</footer>
+  <noscript>Для проверки состояния и входа включите JavaScript.</noscript>
+</main></body></html>

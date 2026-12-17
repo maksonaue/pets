@@ -1,0 +1,394 @@
+/* === Общие стили === */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* === Хедер === */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Лого + меню слева, иконка справа */
+    background-color: #1E90FF;
+    padding: 10px 20px;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    flex-wrap: nowrap; /* запрет на перенос */
+}
+
+.logo img {
+    height: 70px;
+    cursor: pointer;
+}
+
+.admin-nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.admin-nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 25px;
+    padding: 8px 0;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    color: #fff;
+    border-bottom-color: #ffd600;
+}
+
+/* === Таблицы === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 16px;
+}
+
+th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    vertical-align: middle;
+    color: #333;
+}
+
+thead {
+    background-color: #1E90FF;
+    color: #fff;
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background-color: #f0f8ff;
+    cursor: default;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* === Контейнер === */
+.container {
+    max-width: 1700px;
+    margin: 25px auto;
+    padding: 0 20px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* === Карта и форма === */
+.map-and-form-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    justify-content: flex-start; /* чтобы не центрировалось, а шло слева */
+    flex-wrap: nowrap; /* запрет переносов — чтоб карта и форма рядом */
+    width: 100%;
+    max-width: 1200px; /* можно подстроить под ширину экрана */
+    margin: 0 auto; /* центрируем контейнер по странице */
+}
+
+/* ВНИМАНИЕ: #map определён 3 раза, объединил стили */
+#map {
+    width: 600px;      /* подкорректируй по необходимости */
+    height: 450px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+/* === Формы === */
+form {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 1700px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto 40px;
+}
+
+form label {
+    font-weight: 500;
+    color: #333;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="date"],
+form textarea,
+form select {
+    padding: 10px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    border-color: #0052cc;
+    outline: none;
+}
+
+form input[readonly] {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+}
+
+/* === Унифицированные кнопки === */
+.btn,
+form button,
+.submit-btn,
+.book-btn,
+.pet-actions button,
+.pet-actions input[type="submit"],
+.pet-actions input[type="button"],
+.edit-btn,
+.delete-btn,
+.edit-button,
+.delete-button {
+    background-color: #1E90FF;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.2s ease;
+    text-align: center;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.btn:hover,
+form button:hover,
+.submit-btn:hover,
+.book-btn:hover,
+.pet-actions button:hover,
+.pet-actions input[type="submit"]:hover,
+.pet-actions input[type="button"]:hover,
+.edit-btn:hover,
+.edit-button:hover {
+    background-color: #0052cc;
+    box-shadow: 0 4px 10px rgba(0, 82, 204, 0.3);
+}
+
+/* Отдельные цвета для кнопок удаления */
+.delete-btn,
+.delete-button {
+    background-color: #e74c3c;
+}
+
+.delete-btn:hover,
+.delete-button:hover {
+    background-color: #c0392b;
+    box-shadow: 0 2px 6px rgba(231, 76, 60, 0.5);
+}
+
+/* === Меню пользователя === */
+.user-menu-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffd600;
+    transition: box-shadow 0.3s ease;
+}
+
+.user-menu-wrapper:hover .user-icon {
+    box-shadow: 0 0 10px #ffd600;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background-color: #fff;
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    min-width: 200px;
+    overflow: hidden;
+    z-index: 10;
+    flex-direction: column;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 12px 20px;
+    font-weight: 500;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s ease;
+}
+
+.user-dropdown a:last-child {
+    border-bottom: none;
+}
+
+.user-dropdown a:hover {
+    background-color: #f0f0f0;
+}
+
+.user-menu-wrapper:hover .user-dropdown {
+    display: flex;
+}
+
+/* === Модальное окно === */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 2% auto;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: fadeIn 0.3s ease-in-out;
+    box-sizing: border-box;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.close {
+    color: #aaa;
+    font-size: 24px;
+    font-weight: bold;
+    align-self: flex-end;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover,
+.close:focus {
+    color: #333;
+}
+
+/* === Профиль пользователя === */
+.profile-info {
+    background-color: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 17px;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-info p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.profile-info strong {
+    color: #1E90FF;
+    margin-right: 6px;
+}
+
+/* === Таблица отзывов === */
+.reviews-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.reviews-table thead tr {
+    background-color: #1E90FF;
+    color: white;
+}
+
+.reviews-table tbody tr {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.reviews-table th, .reviews-table td {
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+.reviews-table tbody tr:hover {
+    background-color: #f9faff;
+}
+
+/* === Отдельные мелкие исправления === */
+h2, h3 {
+    color: #1E90FF;
+    margin-top: 0;
+}
+
+select {
+    cursor: pointer;
+}
+
+/* Убираем outline с кнопок при фокусе для чистоты */
+button:focus,
+input[type="submit"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30,144,255,0.5);
+}
+
+/* Скроллбар для больших таблиц */
+table {
+    overflow-x: auto;
+}
+
+/* ==== Конец ==== */
+

@@ -1,0 +1,339 @@
+/* Сброс и базовые стили */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+/* Шапка */
+header {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  height: 60px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+/* Логотип слева */
+.logo-container {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+  color: #6c5ce7;
+  user-select: none;
+}
+
+/* Центрируем меню навигации */
+.admin-nav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.admin-nav a {
+  text-decoration: none;
+  color: #333;
+  padding: 8px 10px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+  color: #6c5ce7;
+  border-bottom: 2px solid #6c5ce7;
+  padding-bottom: 4px;
+  font-weight: 600;
+}
+
+/* Иконка пользователя справа */
+.user-menu-wrapper {
+  flex: 0 0 auto;
+  position: relative;
+  margin-left: 20px;
+  cursor: pointer;
+}
+
+.user-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: filter 0.3s;
+}
+
+.user-icon:hover {
+  filter: brightness(0.8);
+}
+
+/* Выпадающее меню пользователя */
+.user-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 44px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  min-width: 120px;
+  z-index: 1000;
+}
+
+.user-dropdown a {
+  display: block;
+  padding: 10px 15px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.user-dropdown a:hover {
+  background-color: #f0f0f0;
+}
+
+/* Основной фон и шрифт */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+/* Верхнее меню */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  height: 60px;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+/* Логотип слева */
+.logo {
+  flex: 0 0 auto;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* Центрируем меню навигации */
+.admin-nav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center; /* центрирование меню */
+  gap: 30px;
+  font-weight: 600;
+  font-size: 16px;
+  /* Чтобы меню не смещалось из-за логотипа и иконки */
+  min-width: 0;
+}
+
+.admin-nav a {
+  text-decoration: none;
+  color: #333;
+  padding: 8px 10px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.admin-nav a.active,
+.admin-nav a:hover {
+  color: #6c5ce7;
+  border-bottom: 2px solid #6c5ce7;
+  padding-bottom: 4px;
+  font-weight: 600;
+}
+
+/* Иконка пользователя справа */
+.user-menu-wrapper {
+  flex: 0 0 auto;
+  position: relative;
+  margin-left: 20px;
+  cursor: pointer;
+}
+
+.user-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: filter 0.3s;
+}
+
+.user-icon:hover {
+  filter: brightness(0.8);
+}
+
+/* Выпадающее меню пользователя */
+.user-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 44px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  min-width: 120px;
+  z-index: 1000;
+}
+
+.user-dropdown a {
+  display: block;
+  padding: 10px 15px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.user-dropdown a:hover {
+  background-color: #f0f0f0;
+}
+
+/* Контейнер */
+.container {
+  max-width: 1500px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Заголовки */
+h2 {
+  font-size: 28px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/* Таблицы */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #f0f0f0;
+  font-weight: 600;
+  color: #666;
+}
+
+tr:hover {
+  background-color: #fdfdfd;
+}
+
+/* Кнопки */
+button, input[type="submit"] {
+  background-color: #6c5ce7;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover, input[type="submit"]:hover {
+  background-color: #5946d2;
+}
+
+/* Формы */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input, select, textarea {
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* Модальное окно */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1001;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 100px auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  color: #6c5ce7;
+}
+
+.modal-content .close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  font-size: 20px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.modal-content .close:hover {
+  color: #333;
+}
+
+/* Карточки (если понадобится) */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+

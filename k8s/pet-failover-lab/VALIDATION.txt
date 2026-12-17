@@ -1,0 +1,8 @@
+Local validation: PASS
+- frontend JavaScript: availability, DB failure, timeout, recovery, login success/failure, duplicate protection, no POST retry.
+- Official Nginx 1.28.0: nginx -t passed.
+- Live Nginx with a simulated backend: static frontend stays available during outage; proxy health; login redirects; cookie flow; legacy POST /login; dynamic route 503.
+- ConfigMap generation and backend patch JSON parsed successfully.
+
+Not yet verified: deployment and node failover on your VirtualBox Kubernetes cluster; actual nginx:1.28-alpine image startup and production DNS. Installer checks rollout readiness and backend/DB health before switching traffic.
+Bash scripts were reviewed; local Git Bash syntax check was blocked by the Windows sandbox.

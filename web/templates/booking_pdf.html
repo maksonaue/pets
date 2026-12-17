@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 14px; margin: 30px; }
+    h2 { text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    td, th { border: 1px solid #333; padding: 8px; vertical-align: top; }
+    th { background-color: #eee; text-align: left; }
+    .signature {
+      margin-top: 50px;
+      width: 200px;
+      float: right;
+      text-align: center;
+    }
+    .signature-line {
+      border-bottom: 1px solid #000;
+      margin-bottom: 5px;
+      height: 2em;
+    }
+  </style>
+  <title>Бланк бронирования №{{ booking.booking_id }}</title>
+</head>
+<body>
+  <h2>Бланк бронирования №{{ booking.booking_id }}</h2>
+  <table>
+    <tr><th>Имя</th><td>{{ booking.application.name }}</td></tr>
+    <tr><th>Телефон</th><td>{{ booking.application.phone }}</td></tr>
+    <tr><th>Дата начала</th><td>{{ booking.application.start_date.strftime('%d-%m-%Y') if booking.application.start_date else 'Не указано' }}</td></tr>
+    <tr><th>Дата окончания</th><td>{{ booking.application.end_date.strftime('%d-%m-%Y') if booking.application.end_date else 'Не указано' }}</td></tr>
+    <tr><th>Описание</th><td>{{ booking.application.description or '—' }}</td></tr>
+    <tr><th>Адрес</th><td>{{ booking.application.address or '—' }}</td></tr>
+    <tr><th>Стоимость</th><td>{{ booking.application.price }} ₽</td></tr>
+  </table>
+
+  <div class="signature">
+    <div class="signature-line"></div>
+    <div>Подпись</div>
+  </div>
+</body>
+</html>
+

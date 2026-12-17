@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ошибка подключения</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8d7da;
+            color: #721c24;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: #f5c6cb;
+            padding: 2em;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+            text-align: center;
+        }
+    </style>
+    <script>
+        setInterval(function() {
+            fetch('/health')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.db === true) {
+                        window.location.href = '/login';
+                    }
+                })
+                .catch(error => {
+                    console.error('Ошибка проверки состояния БД:', error);
+                });
+        }, 5000);
+    </script>
+</head>
+<body>
+    <div class="box">
+        <h1>Ошибка подключения к базе данных</h1>
+        <p>Пожалуйста, убедитесь, что ВМ2 включена и БД доступна.</p>
+        <p>Автоматическая проверка каждые 5 секунд...</p>
+    </div>
+</body>
+</html>
+

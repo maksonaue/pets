@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать питомца</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">Редактировать питомца</div>
+    <nav>
+        <a href="{{ url_for('main.pet') }}">Назад</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Редактировать данные питомца</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <label for="name">Кличка:</label>
+        <input type="text" id="name" name="name" value="{{ pet.name }}" required>
+
+        <label for="type">Тип:</label>
+        <input type="text" id="type" name="type" value="{{ pet.type }}" required>
+
+        <label for="breed">Порода:</label>
+        <input type="text" id="breed" name="breed" value="{{ pet.breed }}">
+
+        <label>Возраст:</label>
+        <div style="display: flex; gap: 10px;">
+            <input type="number" id="age_years" name="age_years" min="0" placeholder="Лет" style="width: 100px;">
+            <input type="number" id="age_months" name="age_months" min="0" max="11" placeholder="Месяцев" style="width: 100px;">
+        </div>
+
+        <label for="special_needs">Особенности:</label>
+        <textarea id="special_needs" name="special_needs" rows="3">{{ pet.special_needs }}</textarea>
+
+        <!-- Текущее фото -->
+        <p>Текущее фото:</p>
+        <img src="{{ url_for('static', filename='uploads/' + (pet.photo if pet.photo else 'default_pet.png')) }}" alt="{{ pet.name }}">
+
+        <!-- Загрузка нового фото -->
+        <label for="photo">Загрузить новое фото:</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+
+        <button type="submit">Сохранить изменения</button>
+    </form>
+</div>
+
+</body>
+</html>
+

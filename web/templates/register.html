@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+        <h1 class="text-2xl font-bold text-center mb-6">Регистрация</h1>
+
+        <!-- Flash-сообщения -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="bg-{{ 'red' if category == 'error' else 'green' }}-100 text-{{ 'red' if category == 'error' else 'green' }}-800 p-3 rounded mb-4 text-center">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form id="registerForm" method="POST" action="/register">
+            <input type="hidden" name="role" value="{{ role }}">
+
+            <div class="mb-5">
+                <label class="block text-gray-700 mb-1">Email:</label>
+                <input type="email" name="email" required 
+                       class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-gray-700 mb-1">Пароль:</label>
+                <input type="password" name="password" id="password" required 
+                       class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-1">Подтверждение пароля:</label>
+                <input type="password" name="confirm_password" id="confirm_password" required 
+                       class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <button type="button" id="openCaptchaBtn"
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-lg">
+                Зарегистрироваться
+            </button>
+        </form>
+
+        <p class="text-center mt-6 text-gray-600">
+            Уже есть аккаунт? <a href="/login" class="text-emerald-600 hover:underline">Войти</a>
+        </p>
+    </div>
+
+    <!-- Модальное окно капчи -->
+    <div id="captchaModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full text-center">
+            <h3 class="text-xl font-bold mb-4">Проверка: Человек ли вы?</h3>
+            <img id="captchaImage" src="{{ url_for('main.captcha') }}" alt="Капча" class="mx-auto mb-4 border">
+            <input type="text" id="captchaInput" placeholder="Введите ответ"
+                   class="w-full px-4 py-2 border rounded-lg mb-3 focus:outline-none focus:border-emerald-500">
+            <div id="captchaError" class="text-red-600 text-sm mb-4 min-h-6"></div>
+            <div class="flex gap-3 justify-center">
+                <button id="submitCaptchaBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-lg">
+                    Подтвердить
+                </button>
+                <button id="closeCaptchaBtn" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">
+                    Отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('captchaModal');
+        const openBtn = document.getElementById('openCaptchaBtn');
+        const closeBtn = document.getElementById('closeCaptchaBtn');
+        const submitBtn = document.getElementById('submitCaptchaBtn');
+        const input = document.getElementById('captchaInput');
+        const error = document.getElementById('captchaError');
+        const form = document.getElementById('registerForm');
+
+        function validatePasswords() {
+            if (document.getElementById('password').value !== document.getElementById('confirm_password').value) {
+                alert('Пароли не совпадают!');
+                return false;
+            }
+            return true;
+        }
+
+        openBtn.onclick = () => {
+            if (!validatePasswords()) return;
+            error.textContent = '';
+            input.value = '';
+            document.getElementById('captchaImage').src = "{{ url_for('main.captcha') }}?_=" + Date.now();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        closeBtn.onclick = () => modal.classList.add('hidden');
+
+        submitBtn.onclick = () => {
+            const answer = input.value.trim();
+            if (!answer) { error.textContent = 'Введите ответ'; return; }
+
+            fetch('{{ url_for("main.check_captcha") }}', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ captcha_answer: answer })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    form.onsubmit = null;
+                    form.submit();
+                } else {
+                    error.textContent = 'Неверный ответ';
+                    document.getElementById('captchaImage').src = "{{ url_for('main.captcha') }}?_=" + Date.now();
+                    input.value = '';
+                }
+            });
+        };
+
+        window.onclick = (e) => { if (e.target === modal) modal.classList.add('hidden'); };
+    </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Админ — Брони</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}" />
+  <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px 20px 70px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            margin-top: 0;
+        }
+
+        .modal-content label {
+           display: block;
+           margin-top: 10px;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 6px 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .modal-content .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .modal-content .close:hover {
+            color: #000;
+        }
+
+        .modal-content .modal-footer {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            padding: 10px 20px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #ccc;
+            text-align: right;
+        }
+
+        .modal-content .modal-footer button {
+            padding: 6px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+       }
+
+       .modal-content .modal-footer button:hover {
+           background-color: #45a049;
+       }
+    </style>
+</head>
+<body>
+  <header>
+        <div class="logo-container">
+            <div class="logo">Панель администратора</div>
+        </div>
+        <nav class="admin-nav">
+            <a href="{{ url_for('main.admin_users') }}" class="{% if request.endpoint == 'main.admin_users' %}active{% endif %}">Пользователи</a>
+            <a href="{{ url_for('main.admin_applications') }}" class="{% if request.endpoint == 'main.admin_applications' %}active{% endif %}">Заявки</a>
+            <a href="{{ url_for('main.admin_bookings') }}" class="{% if request.endpoint == 'main.admin_bookings' %}active{% endif %}">Брони</a>
+            <a href="{{ url_for('main.admin_pets') }}" class="{% if request.endpoint == 'main.admin_pets' %}active{% endif %}">Питомцы</a>
+            <a href="{{ url_for('main.admin_reviews') }}" class="{% if request.endpoint == 'main.admin_reviews' %}active{% endif %}">Отзывы</a>
+        </nav>
+        <div class="user-menu-wrapper">
+            <img src="{{ url_for('static', filename='uploads/user_icon.png') }}" alt="Пользователь" class="user-icon" id="userIcon" />
+            <div class="user-dropdown" id="userDropdown">
+                <a href="{{ url_for('main.logout') }}">Выйти</a>
+            </div>
+        </div>
+     </header>
+  <div class="container">
+    <h2>Список броней</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID брони</th>
+          <th>Ситтер (ID и Имя)</th>
+          <th>Статус</th>
+          <th>Заявка (ID и Имя клиента)</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.booking_id }}</td>
+          <td>{{ booking.user.user_id }} — {{ booking.user.name }}</td>
+          <td>{{ booking.status }}</td>
+          <td>
+            {{ booking.application.applications_id }} — {{ booking.application.name }}
+          </td>
+          <td>
+            <button class="editBtn" data-id="{{ booking.booking_id }}" data-status="{{ booking.status }}">✏️</button>
+            <form action="{{ url_for('main.admin_delete_booking', booking_id=booking.booking_id) }}" method="POST" style="display:inline;">
+              <button type="submit" onclick="return confirm('Удалить эту бронь?')">🗑️</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Модальное окно редактирования брони -->
+  <div id="editBookingModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" data-modal="editBookingModal">&times;</span>
+      <h3>Редактировать бронь</h3>
+      <form id="editBookingForm" method="POST" action="{{ url_for('main.admin_edit_booking') }}">
+        <input type="hidden" name="booking_id" id="editBookingId" />
+        <label for="editBookingStatus">Статус:</label>
+        <select name="status" id="editBookingStatus" required>
+          <option value="ожидание">Ожидание</option>
+          <option value="подтверждена">Подтверждена</option>
+          <option value="отклонена">Отклонена</option>
+          <option value="завершена">Завершена</option>
+        </select>
+        <button type="submit">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const userIcon = document.getElementById('userIcon');
+        const userDropdown = document.getElementById('userDropdown');
+
+        userIcon.addEventListener('click', () => {
+            if (userDropdown.style.display === 'block') {
+                userDropdown.style.display = 'none';
+            } else {
+                userDropdown.style.display = 'block';
+            }
+        });
+
+        // Закрыть меню, если клик вне его
+        document.addEventListener('click', (e) => {
+            if (!userIcon.contains(e.target) && !userDropdown.contains(e.target)) {
+                userDropdown.style.display = 'none';
+            }
+        });
+    // JS для открытия/закрытия модального окна редактирования
+    document.querySelectorAll('.editBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modal = document.getElementById('editBookingModal');
+        modal.style.display = 'block';
+        document.getElementById('editBookingId').value = btn.dataset.id;
+        document.getElementById('editBookingStatus').value = btn.dataset.status;
+      });
+    });
+
+    document.querySelectorAll('.close').forEach(span => {
+      span.addEventListener('click', () => {
+        const modalId = span.getAttribute('data-modal');
+        document.getElementById(modalId).style.display = 'none';
+      });
+    });
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('editBookingModal');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>
+

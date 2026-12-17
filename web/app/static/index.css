@@ -1,0 +1,68 @@
+/* Основные стили для страницы */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+/* Центрирование контейнера с контентом */
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    text-align: center;
+}
+
+/* Заголовок страницы */
+h1 {
+    font-size: 24px;
+    color: #4CAF50;
+    margin-bottom: 30px;
+}
+
+/* Кнопки */
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 18px;
+    margin-top: 10px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Эффект при наведении на кнопку */
+button:hover {
+    background-color: #45a049;
+    transform: scale(1.05); /* Увеличиваем кнопку немного при наведении */
+}
+
+/* Кнопка для регистрации */
+button.register {
+    background-color: #2196F3;
+}
+
+button.register:hover {
+    background-color: #1E88E5;
+}
+
+/* Кнопка для входа */
+button.login {
+    background-color: #FF5722;
+}
+
+button.login:hover {
+    background-color: #E64A19;
+}
+
