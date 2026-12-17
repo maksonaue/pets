@@ -59,7 +59,7 @@ pipeline {
             steps {
                 container('tools') {
                     checkout scm
-                    sh 'git log -1 --oneline'
+                    sh 'git -c safe.directory="$WORKSPACE" log -1 --oneline'
                     script {
                         if (!(params.DUMP_FILE in ['pets-5.sql', 'pets-4.sql'])) {
                             error('Недопустимое имя дампа')
